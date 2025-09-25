@@ -10,10 +10,11 @@ frame = 0
 dir_x = 0
 y = 600 // 2
 dir_y = 0
+RL = 100
 
 def handle_events():
     global running, dir_x, dir_y
-
+    global RL
     global x,y
 
     events = get_events()
@@ -22,8 +23,10 @@ def handle_events():
             running = False
         elif event.type == SDL_KEYDOWN:
             if event.key == SDLK_RIGHT:
+                RL = 100
                 dir_x += 1
             elif event.key == SDLK_LEFT:
+                RL = 0
                 dir_x += -1
             elif event.key == SDLK_UP:
                 dir_y += 1
@@ -44,7 +47,7 @@ def handle_events():
 while running:
     clear_canvas()
     ground.draw(400,300,800,600)
-    character.clip_draw(frame*100,100,100,100,x,y)
+    character.clip_draw(frame*100,RL,100,100,x,y)
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
